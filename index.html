@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohere Value Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div>
+        <h1>Cohere Value Explorer</h1>
+        <p class="subtitle">An independent value model · not affiliated with or endorsed by Cohere.</p>
+      </div>
+      <div class="header-controls">
+        <label class="field-inline">
+          <span>Customer name</span>
+          <input type="text" id="customerName" placeholder="e.g. Acme Corp" />
+        </label>
+        <label class="field-inline">
+          <span>Industry</span>
+          <select id="industry"></select>
+        </label>
+        <label class="field-inline">
+          <span>Prepared by</span>
+          <input type="text" id="preparedBy" placeholder="e.g. Jane Doe" />
+        </label>
+        <button id="presentBtn" class="btn" type="button" aria-pressed="false">Presentation mode</button>
+        <button id="printBtn" class="btn btn-primary" type="button">Print / Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="print-names" id="printNames"></div>
+
+    <!-- ============ Sticky KPI bar ============ -->
+    <div class="kpi-bar" id="kpiBar">
+      <div class="kpi" id="kpiNet">
+        <span class="kpi-label">Net annual value</span>
+        <span class="kpi-value">—</span>
+      </div>
+      <div class="kpi" id="kpiNpv">
+        <span class="kpi-label">NPV</span>
+        <span class="kpi-value">—</span>
+      </div>
+      <div class="kpi" id="kpiPayback">
+        <span class="kpi-label">Payback</span>
+        <span class="kpi-value">—</span>
+      </div>
+      <div class="kpi" id="kpiBeRealization" title="Share of freed hours that must turn into real value for net = 0.">
+        <span class="kpi-label">Break-even realization</span>
+        <span class="kpi-value">—</span>
+      </div>
+      <div class="kpi" id="kpiBeAdoption" title="Adoption is the lever customer success owns.">
+        <span class="kpi-label">Break-even adoption</span>
+        <span class="kpi-value">—</span>
+        <span class="kpi-sub">% of modeled adoption</span>
+      </div>
+    </div>
+
+    <!-- ============ Main tabs ============ -->
+    <nav class="tab-nav" aria-label="Sections">
+      <button class="maintab-btn active" data-mtab="org" type="button">1. Your organization</button>
+      <button class="maintab-btn" data-mtab="where" type="button">2. Where Cohere helps</button>
+      <button class="maintab-btn" data-mtab="deploy" type="button">3. Deployment &amp; cost</button>
+      <button class="maintab-btn" data-mtab="business" type="button">4. The business case</button>
+    </nav>
+
+    <!-- ===== Tab 1: Your organization ===== -->
+    <section class="mtab-pane pane-org active" data-pane="org">
+      <div class="org-grid">
+        <div class="panel team-section">
+          <h2>Organization</h2>
+          <div class="input-grid" id="orgInputs"></div>
+        </div>
+        <div class="panel team-section">
+          <h2>Multi-year financials</h2>
+          <div class="input-grid compact" id="finInputs"></div>
+        </div>
+      </div>
+      <div class="tab-nav-btns">
+        <span></span>
+        <button class="btn btn-primary" data-goto="where" type="button">Next: Where Cohere helps →</button>
+      </div>
+    </section>
+
+    <!-- ===== Tab 2: Where Cohere helps ===== -->
+    <section class="mtab-pane pane-where" data-pane="where">
+      <section class="presets" aria-label="Scenario presets">
+        <span class="presets-label">Scenario:</span>
+        <div id="presetButtons"></div>
+        <span class="pill pill-illustrative" title="Presets scale each card's default adoption and speed. Illustrative assumptions.">illustrative</span>
+      </section>
+
+      <section class="usecases" aria-label="Use cases">
+        <div class="uc-intro">
+          <h2>Where Cohere helps</h2>
+          <p class="uc-count" id="ucCount"></p>
+          <p class="uc-example" id="ucExample"></p>
+        </div>
+        <div id="useCaseList" class="uc-list"></div>
+      </section>
+
+      <div class="tab-nav-btns">
+        <button class="btn" data-goto="org" type="button">← Back</button>
+        <button class="btn btn-primary" data-goto="deploy" type="button">Next: Deployment &amp; cost →</button>
+      </div>
+    </section>
+
+    <!-- ===== Tab 3: Deployment & cost ===== -->
+    <section class="mtab-pane pane-deploy" data-pane="deploy">
+      <div class="deploy-grid">
+        <div class="panel team-section">
+          <h2>Deployment</h2>
+          <div class="dep-options" id="depOptions" role="radiogroup" aria-label="Deployment option"></div>
+          <div class="input-grid" id="depInputs"></div>
+          <div class="vault-extras" id="vaultExtras">
+            <label class="check-line">
+              <input type="checkbox" id="vaultEncrypted" />
+              <span>Model Vault Encrypted</span>
+            </label>
+            <p class="helper beta-note" id="encryptedNote"></p>
+          </div>
+        </div>
+        <div class="panel team-section">
+          <h2>Platform fee &amp; billing</h2>
+          <div class="input-grid" id="feeInputs"></div>
+          <div class="input-group">
+            <span class="group-label">Fee billing</span>
+            <div class="segmented" role="radiogroup" aria-label="Fee billing">
+              <label><input type="radio" name="feeBilling" value="annual" checked /><span>Annual upfront</span></label>
+              <label><input type="radio" name="feeBilling" value="monthly" /><span>Monthly</span></label>
+            </div>
+            <p class="helper">Annual: Year-1 fee at signing, later fees at the start of each year. Monthly: fee ÷ 12 every month.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel compare-wrap">
+        <h2>Annual cost: all three options</h2>
+        <p class="helper compare-caption" id="compareCaption"></p>
+        <div class="table-scroll"><table class="compare-table" id="compareTable"></table></div>
+      </div>
+
+      <div class="tab-nav-btns">
+        <button class="btn" data-goto="where" type="button">← Back</button>
+        <button class="btn btn-primary" data-goto="business" type="button">Next: The business case →</button>
+      </div>
+    </section>
+
+    <!-- ===== Tab 4: The business case ===== -->
+    <section class="mtab-pane pane-business" data-pane="business">
+      <h2 class="dash-title">Annual value: steady state</h2>
+      <p class="dash-deploy" id="dashDeploy"></p>
+      <div class="dash-stats" id="roiStats"></div>
+      <h2 class="subhead" id="mySubhead">Multi-year financials</h2>
+      <div class="dash-stats" id="myCards"></div>
+
+      <div class="charts-row">
+        <div class="chart-panel">
+          <h3>Value by use case</h3>
+          <svg id="ucChart" viewBox="0 0 340 60" role="img" aria-label="Bar chart of value by use case"></svg>
+        </div>
+        <div class="chart-panel">
+          <h3>Cumulative cash flow</h3>
+          <p class="chart-caption" id="cumCaption"></p>
+          <svg id="cumChart" viewBox="0 0 320 220" role="img" aria-label="Cumulative cash flow chart"></svg>
+        </div>
+      </div>
+
+      <div class="chart-panel sens-panel">
+        <h3>Value depends on adoption, and adoption is a post-sales outcome.</h3>
+        <p class="chart-caption">Steady-state year (Year 3+ adoption). Net value with every card's adoption scaled to a share of what's modeled.</p>
+        <svg id="sensChart" viewBox="0 0 480 220" role="img" aria-label="Adoption sensitivity bar chart"></svg>
+      </div>
+
+      <div class="year-table-wrap panel">
+        <table class="year-table" id="yearTable"></table>
+        <p class="helper" id="yearNote"></p>
+      </div>
+
+      <!-- ============ Business impact (optional, outside ROI/NPV) ============ -->
+      <section class="biz-impact" aria-label="Business impact">
+        <label class="biz-toggle">
+          <input type="checkbox" id="bizEnabled" />
+          <span><strong>Business impact</strong>: optional, <em>not included in ROI or NPV</em></span>
+        </label>
+        <div class="biz-inputs" id="bizInputs">
+          <div class="input-group">
+            <label for="bizMonths">Months delivered earlier <span class="pill pill-illustrative">illustrative</span></label>
+            <input type="number" id="bizMonths" min="0" step="1" value="0" />
+          </div>
+          <div class="input-group">
+            <label for="bizValuePerMonth">Value per month delivered earlier (USD) <span class="pill pill-illustrative">illustrative</span></label>
+            <input type="number" id="bizValuePerMonth" min="0" step="1000" value="0" />
+          </div>
+          <div class="input-group">
+            <label for="bizCsat">Customer-facing hours avoided per year <span class="pill pill-illustrative">illustrative</span></label>
+            <input type="number" id="bizCsat" min="0" step="1" value="0" />
+          </div>
+          <div class="input-group">
+            <label for="bizCsatCost">Value per customer-facing hour (USD) <span class="pill pill-illustrative">illustrative</span></label>
+            <input type="number" id="bizCsatCost" min="0" step="100" value="0" />
+          </div>
+        </div>
+      </section>
+
+      <details class="math-panel" id="mathPanel">
+        <summary>Show the math</summary>
+        <div id="mathContent"></div>
+      </details>
+
+      <div class="tab-nav-btns">
+        <button class="btn" data-goto="deploy" type="button">← Back</button>
+        <span></span>
+      </div>
+    </section>
+
+    <div class="print-report" id="printReport"></div>
+
+    <footer class="page-footer">
+      <p>Estimates for discussion. "Illustrative" values are assumptions, not Cohere figures. Replace them with customer data and quotes.
+        An independent value model, not affiliated with or endorsed by Cohere.</p>
+    </footer>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
