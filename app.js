@@ -394,7 +394,8 @@
     const org = {};
     [...Object.keys(ORG_DEFAULTS), ...Object.keys(MULTIYEAR_DEFAULTS)].forEach((k) => {
       const lim = LIMITS[k];
-      org[k] = lim ? Math.min(lim[1], Math.max(lim[0], val(inputs[k]))) : val(inputs[k]);
+      const blank = inputs[k].value.trim() === "";
+      org[k] = lim && !blank ? Math.min(lim[1], Math.max(lim[0], val(inputs[k]))) : val(inputs[k]);
     });
     const deployment = { selected: selectedDep() };
     DEP_KEYS.forEach((k) => { deployment[k] = val(inputs[k]); });
