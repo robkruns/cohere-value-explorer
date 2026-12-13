@@ -100,6 +100,12 @@ test("fee billing: annual pays the fee upfront, monthly spreads it", () => {
   assert.equal(monthly.feeMarks.length, 0);
   near(monthly.events.find((e) => e.m === 1).cf, -12500, 1e-9, "month 1 fee");
   near(annual.totalNet, monthly.totalNet, 1e-6, "same undiscounted total");
+  for (const my of [annual, monthly]) {
+    let cum = -my.signing;
+    my.years.forEach((y) => { cum += y.netcf; near(y.cum, cum, 1e-6, `Y${y.t} cum (${my.feeBilling})`); });
+  }
+  assert.equal(annual.years[0].fee, 0);
+  assert.equal(monthly.years[0].fee, 150000);
 });
 
 test("adoption sensitivity uses a steady-state year and ignores period", () => {

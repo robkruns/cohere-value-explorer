@@ -164,8 +164,8 @@
     - Benefit and usage cost start after m0 months; Year 1 is reduced to
       (12 - m0)/12 of the ramped run-rate (the months-to-first-value fix).
     - Fixed infrastructure (Vault / Private) is paid in full from month 1.
-    Each year row carries its full platform fee; in annual billing the Year-1
-    fee is part of the signing payment.
+    Year rows reconcile with cash: cum[t] = cum[t-1] + netcf[t]. In annual
+    billing the Year-1 fee sits in the signing payment, not the Year-1 row.
   */
   function multiYear(annual, org, opts) {
     const feeBilling = (opts && opts.feeBilling) === "monthly" ? "monthly" : "annual";
@@ -192,7 +192,7 @@
       const usage = annual.usageCost * r * gf * frac;
       const infra = annual.fixedInfra;
       const payingMonths = t === 1 ? 12 - m0 : 12;
-      const yearFee = fee;
+      const yearFee = feeBilling === "annual" && t === 1 ? 0 : fee;
 
       if (feeBilling === "annual" && t >= 2) {
         const m = (t - 1) * 12;
