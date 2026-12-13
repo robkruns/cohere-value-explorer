@@ -118,11 +118,12 @@ Break-even KPIs:
 
 ```text
 break-even realization = Cohere cost ÷ value at 100% realization
-break-even adoption    = (fixed infra + platform fee) ÷ (value − usage cost)
+break-even adoption    = (fixed infra + platform fee) ÷ ((value − usage cost) × Year-3 ramp)
 ```
 
-Break-even adoption is a share of the modeled adoption; it shows *n/a* when
-value never covers usage cost.
+Break-even adoption is a share of the modeled adoption in the steady-state
+year, so it lines up with the sensitivity chart; it shows *n/a* when value
+never covers usage cost.
 
 Multi-year timing: implementation is paid at signing. With annual billing
 the Year-1 fee is also paid at signing and later fees at the start of each

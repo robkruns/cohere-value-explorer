@@ -193,6 +193,9 @@
     if (def.noteKind === "customer") {
       return `<span class="note-kind">What customers report:</span> ${escapeHtml(def.note)} ${sourceLinks(def.source)}`;
     }
+    if (def.noteKind === "reference") {
+      return `<span class="note-kind">Public reference, no result claimed:</span> ${escapeHtml(def.note)} ${sourceLinks(def.source)}`;
+    }
     if (def.noteKind === "capability") {
       return `<span class="note-kind">Published capability, not a customer result:</span> ${escapeHtml(def.note)} ${sourceLinks(def.source)}`;
     }
@@ -772,7 +775,7 @@
     add(mathRow("Net annual value = value − Cohere cost", money(R.net)));
     add(mathRow("Annual ROI = net ÷ Cohere cost", R.roi === null ? "n/a" : pct(R.roi)));
     add(mathRow(`Break-even realization = ${money(R.cohereCost)} ÷ ${money(R.valueAt100)} (value at 100%)`, pct(R.breakEvenRealization)));
-    add(mathRow(`Break-even adoption = (${money(R.fixedInfra)} + ${money(R.platformFee)}) ÷ (${money(R.value)} − ${money(R.usageCost)})`,
+    add(mathRow(`Break-even adoption = (${money(R.fixedInfra)} + ${money(R.platformFee)}) ÷ ((${money(R.value)} − ${money(R.usageCost)}) × ${num(o.rampY3)}% Y3+ ramp)`,
       R.breakEvenAdoption === null ? "n/a, never breaks even" : pct(R.breakEvenAdoption) + " of modeled"));
 
     add(mathSection(`Multi-year (${my.N} yrs, ${fmtNum.format(o.discountRate)}% discount)`));
@@ -849,7 +852,7 @@
       html += `<h3>Evidence</h3>`;
       rows.forEach((c) => {
         const d = c.entry.def;
-        const prefix = d.noteKind === "customer" ? "Customer result: " : d.noteKind === "capability" ? "Published capability, not a customer result: " : "";
+        const prefix = d.noteKind === "customer" ? "Customer result: " : d.noteKind === "reference" ? "Public reference: " : d.noteKind === "capability" ? "Published capability, not a customer result: " : "";
         const src = asList(d.source).map((u) => ` <span class="src">${escapeHtml(u)}</span>`).join("");
         html += `<p class="evidence">• <strong>${escapeHtml(c.name)}</strong>: ${prefix}${escapeHtml(d.note)}${src}</p>`;
       });
