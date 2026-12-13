@@ -630,11 +630,13 @@ h3 {
 .tab-nav {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
   margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
 
 .maintab-btn {
+  flex: 0 0 auto;
   border: none;
   background: none;
   padding: 10px 16px;
@@ -753,6 +755,7 @@ a.pill-published:hover { background: #cfeedd; }
 
 @media (max-width: 700px) {
   .dep-options { grid-template-columns: 1fr; }
+  .maintab-btn { padding: 10px 8px; font-size: 13px; }
 }
 
 .dep-option {
