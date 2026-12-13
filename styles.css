@@ -629,14 +629,13 @@ h3 {
 /* ---------- Main tabs ---------- */
 .tab-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
   margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
 
 .maintab-btn {
-  flex: 0 0 auto;
   border: none;
   background: none;
   padding: 10px 16px;
@@ -664,7 +663,7 @@ h3 {
 }
 
 @media (max-width: 1000px) {
-  .org-grid, .deploy-grid { grid-template-columns: 1fr; }
+  .org-grid, .deploy-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .team-section { padding: 20px; }
@@ -715,7 +714,7 @@ h3 {
 
 .input-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 6px 28px;
 }
 
@@ -739,7 +738,7 @@ h3 {
 a.pill-published:hover { background: #cfeedd; }
 .input-group > label .pill { margin-left: 4px; }
 
-.input-grid.compact { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.input-grid.compact { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 
 /* ---------- KPI extras ---------- */
 .kpi-sub { font-size: 11px; color: var(--muted); }
@@ -780,8 +779,8 @@ a.pill-published:hover { background: #cfeedd; }
 .beta-note { color: #8a5a00; }
 
 .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 4px; }
-.segmented label { cursor: pointer; }
-.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label { cursor: pointer; position: relative; }
+.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .segmented span { display: block; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--panel); }
 .segmented label + label span { border-left: 1px solid var(--line); }
 .segmented input:checked + span { background: var(--accent); color: #fff; }
