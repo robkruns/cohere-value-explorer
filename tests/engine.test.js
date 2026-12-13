@@ -67,6 +67,23 @@ test("fixed infrastructure is paid from month 1 and does not scale with ramp", (
   all.my.years.forEach((y) => assert.equal(y.infra, 105120));
 });
 
+test("payback ignores a month that a renewal fee takes back below zero", () => {
+  // Year 1 nets +$310K against a $300K signing payment; the $150K Y2 fee at
+  // month 12 takes cash negative again, so payback must come later.
+  const m = supportModel();
+  m.org = Object.assign({}, ORG, { firstMonths: 0, rampY1: 77.9, rampY2: 100, implCost: 150000 });
+  const my = E.computeAll(m).my;
+  const atM12 = my.monthlyCum.filter((p) => p.m === 12);
+  assert.ok(atM12[0].cf > 0 && atM12[1].cf < 0, "setup: month 12 crosses then renews");
+  assert.ok(my.paybackMonth > 12, `payback ${my.paybackMonth}`);
+});
+
+test("IRR finds a bracketed root even when NPV is positive at 200%", () => {
+  const events = [{ m: 0, cf: 100 }, { m: 12, cf: -110 }];
+  near(E.irr(events), 0.1, 1e-6, "irr");
+  assert.equal(E.irr([{ m: 0, cf: -100 }, { m: 12, cf: 1000 }]), Infinity);
+});
+
 test("speed below 1 produces no savings", () => {
   for (const speed of [0, 0.5, 1]) {
     const c = E.computeCard({ volume: 100, hrs: 1, adoption: 50, speed, queriesPerUnit: 1 }, 50, 1);

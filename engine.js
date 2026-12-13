@@ -139,12 +139,13 @@
     return events.reduce((s, e) => s + e.cf / Math.pow(1 + rate, e.m / 12), 0);
   }
 
-  /* Annualized IRR of dated flows. Infinity if NPV is still positive at 200%. */
+  /* Annualized IRR of dated flows. Infinity if NPV is positive across the
+     whole bracket (return above 200%); null if negative across it. */
   function irr(events) {
     const lo = -0.99, hi = 2;
     const flo = npvEvents(lo, events), fhi = npvEvents(hi, events);
     if (!isFinite(flo) || !isFinite(fhi)) return null;
-    if (fhi > 0) return Infinity;
+    if (flo > 0 && fhi > 0) return Infinity;
     if (flo * fhi > 0) return null;
     let a = lo, b = hi, fa = flo;
     for (let i = 0; i < 200; i++) {
@@ -210,11 +211,18 @@
         events.push({ m, cf, kind: "op" });
         cum += cf;
         monthlyCum.push({ m, cf: cum });
-        if (paybackMonth === null && cum > 0) paybackMonth = m;
       }
       const cost = usage + infra + yearFee;
       years.push({ t, ramp: r, benefit, usage, infra, fee: yearFee, cost,
                    netcf: benefit - cost, cum });
+    }
+
+    /* Payback: first month whose closing cash (after any renewal fee booked at
+       that same month boundary) is positive. */
+    for (let i = 0; i < monthlyCum.length; i++) {
+      const p = monthlyCum[i];
+      const next = monthlyCum[i + 1];
+      if (p.m > 0 && p.cf > 0 && !(next && next.m === p.m)) { paybackMonth = p.m; break; }
     }
 
     const totalBenefit = years.reduce((s, y) => s + y.benefit, 0);
