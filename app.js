@@ -7,6 +7,7 @@
 
   const fmtUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const fmtUSD2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtRate = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 4 });
   const fmtNum = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const fmtInt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
@@ -771,7 +772,7 @@
     if (!R.on.length) add(mathRow("No use cases switched on", "—"));
 
     add(mathSection(`Deployment: ${depLabel(R.selected)}`));
-    add(mathRow(`API usage = ${int(R.queries)} calls × ${fmtUSD2.format(dep.costPerQuery)}`, money(R.options.api.usageCost)));
+    add(mathRow(`API usage = ${int(R.queries)} calls × ${fmtRate.format(dep.costPerQuery)}`, money(R.options.api.usageCost)));
     add(mathRow(`Model Vault = ${num(dep.instances)} instances × ${fmtUSD2.format(dep.hourlyRate)}/hr × 730 hrs`,
       money(R.options.vault.monthly) + "/mo"));
     add(mathRow(`Private = ${num(dep.gpus)} GPUs × ${fmtUSD2.format(dep.gpuHourly)}/hr × 730 hrs + ${money(dep.opsMonthly)} ops`,
@@ -835,7 +836,7 @@
 
     html += `<h2>Deployment: ${escapeHtml(depLabel(R.selected))}</h2><table><tbody>`;
     if (R.selected === "api") {
-      html += `<tr><td>Cost per model call (illustrative)</td><td>${fmtUSD2.format(dep.costPerQuery)}</td></tr>`;
+      html += `<tr><td>Cost per model call (illustrative)</td><td>${fmtRate.format(dep.costPerQuery)}</td></tr>`;
     } else if (R.selected === "vault") {
       html += `<tr><td>Instances (illustrative)</td><td>${num(dep.instances)}</td></tr>` +
         `<tr><td>Hourly rate per instance (illustrative)</td><td>${fmtUSD2.format(dep.hourlyRate)}</td></tr>`;
