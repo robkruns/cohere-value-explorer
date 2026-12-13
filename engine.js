@@ -77,9 +77,12 @@
   function breakEvenRealization(cohereCost, valueAt100) {
     return valueAt100 > 0 ? cohereCost / valueAt100 : null;
   }
-  function breakEvenAdoption(fixedInfra, platformFee, value, usageCost) {
-    if (!(value > usageCost)) return null;
-    return (fixedInfra + platformFee) / (value - usageCost);
+  /* Share of modeled adoption at which the steady-state year (Year 3+ ramp)
+     breaks even, matching adoptionSensitivity. rampY3 defaults to 1. */
+  function breakEvenAdoption(fixedInfra, platformFee, value, usageCost, rampY3) {
+    const r3 = rampY3 === undefined ? 1 : rampY3;
+    if (!(value > usageCost) || !(r3 > 0)) return null;
+    return (fixedInfra + platformFee) / ((value - usageCost) * r3);
   }
 
   /* Steady-state annual totals for the enabled cards and chosen deployment. */
@@ -119,7 +122,7 @@
       value, valueAt100, queries, options, usageCost, fixedInfra, platformFee,
       cohereCost, net, roi,
       breakEvenRealization: breakEvenRealization(cohereCost, valueAt100),
-      breakEvenAdoption: breakEvenAdoption(fixedInfra, platformFee, value, usageCost),
+      breakEvenAdoption: breakEvenAdoption(fixedInfra, platformFee, value, usageCost, rampFor(3, org)),
     };
   }
 

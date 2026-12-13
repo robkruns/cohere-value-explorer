@@ -55,14 +55,15 @@ const BREAKEVEN_TOOLTIP = "Below this volume, per-query API is cheaper. Dedicate
 
 /* Canonical order; an industry floats its top three to the front.
    Numbers are assumptions; `note` is the only place evidence appears.
-   noteKind: "customer" (published customer result), "capability"
-   (published product capability, not a customer result) or "none". */
+   noteKind: "customer" (published customer result), "reference" (publicly
+   named relationship, no result claimed), "capability" (published product
+   capability, not a customer result) or "none". */
 const USE_CASES = [
   {
     id: "research", name: "Research & analysis", tag: "North agents", unit: "research requests",
     volume: 5000, hrs: 4, adoption: 30, speed: 3, queriesPerUnit: 20, basis: "assumption",
-    noteKind: "customer",
-    note: "RBC co-developed North for Banking; early uses include advice-centre support and capital-markets research.",
+    noteKind: "reference",
+    note: "RBC is co-developing North for Banking with Cohere.",
     source: "https://www.prnewswire.com/news-releases/rbc-and-cohere-partner-to-develop-the-next-generation-of-highly-secure-generative-ai-solutions-for-financial-services-302346783.html",
     asOf: "2025-01-09",
   },
@@ -151,8 +152,7 @@ const INDUSTRIES = {
   },
   telecom: {
     label: "Telecom", top: ["support", "search", "calls"],
-    example: "Bell works with Cohere.",
-    source: "https://www.bce.ca/news-and-media/newsroom?article=%2FBell-Canada-and-Cohere-forge-strategic-partnership-to-deliver-sovereign-AI-powered-solutions-for-government-and-business",
+    example: null,
   },
   healthcare: {
     label: "Healthcare", top: ["docs", "review", "calls"],
@@ -161,11 +161,8 @@ const INDUSTRIES = {
   },
   tech: {
     label: "Technology", top: ["support", "search", "drafting"],
-    example: "CoreWeave and Notion use Cohere.",
-    source: [
-      "https://cohere.com/customer-stories/coreweave",
-      "https://cohere.com/blog/enterprise-search",
-    ],
+    example: "CoreWeave uses Cohere.",
+    source: "https://cohere.com/customer-stories/coreweave",
   },
   other: {
     label: "Other", top: ["research", "search", "support"],

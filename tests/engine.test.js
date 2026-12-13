@@ -183,6 +183,23 @@ test("every published field has source and asOf", () => {
   }
 });
 
+test("break-even adoption divides by the Year-3 ramp and matches sensitivity", () => {
+  const m = supportModel();
+  m.org = Object.assign({}, ORG, { rampY3: 80 });
+  const all = E.computeAll(m);
+  near(all.breakEvenAdoption, 0.3765 / 0.8, 0.0001, "break-even adoption at 80% ramp");
+  const atBe = E.adoptionSensitivity(all, m.org, [all.breakEvenAdoption])[0].net;
+  near(atBe, 0, 1e-6, "sensitivity at break-even");
+  m.org.rampY3 = 0;
+  assert.equal(E.computeAll(m).breakEvenAdoption, null);
+});
+
+test("card noteKind values are known", () => {
+  const kinds = new Set(["customer", "reference", "capability", "none"]);
+  for (const u of D.USE_CASES) assert.ok(kinds.has(u.noteKind), `${u.id}: ${u.noteKind}`);
+  assert.equal(D.USE_CASES.find((u) => u.id === "research").noteKind, "reference");
+});
+
 test("every card note without a source is the no-metric string", () => {
   for (const u of D.USE_CASES) {
     if (u.source) assert.ok(u.asOf, `asOf on ${u.id}`);
