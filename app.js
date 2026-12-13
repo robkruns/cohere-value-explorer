@@ -312,9 +312,18 @@
     body.appendChild(note);
     card.appendChild(body);
 
+    head.tabIndex = 0;
+    head.setAttribute("role", "button");
+    head.setAttribute("aria-expanded", "false");
+    const toggleExpanded = () => head.setAttribute("aria-expanded", String(card.classList.toggle("expanded")));
     head.addEventListener("click", (e) => {
-      if (e.target.closest("input")) return;
-      card.classList.toggle("expanded");
+      if (e.target.closest("input, label")) return;
+      toggleExpanded();
+    });
+    head.addEventListener("keydown", (e) => {
+      if (e.target !== head || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      toggleExpanded();
     });
     cb.addEventListener("change", () => {
       cb.dataset.userTouched = "1";
