@@ -818,7 +818,8 @@ a.pill-published:hover { background: #cfeedd; }
 /* ---------- Presentation mode (screen only) ---------- */
 @media screen {
   body.present .presets { display: none; }
-  body.present .tab-nav { display: none; }
+  body.present .tab-nav,
+  body.present .tab-nav-btns { display: none; }
   body.present .mtab-pane { display: none !important; }
   body.present .mtab-pane.pane-business { display: block !important; }
   body.present .uc-body { display: none !important; }
