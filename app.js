@@ -436,7 +436,7 @@
 
     const who = cust || "the customer";
     const pb = R.my.paybackMonth === null ? "beyond the analysis period" : `in ${R.my.paybackMonth} months`;
-    const be = R.breakEvenRealization === null ? "" :
+    const be = R.breakEvenRealization === null || R.breakEvenRealization > 1 ? "" :
       ` The case holds even if only <strong>${pct(R.breakEvenRealization)}</strong> of freed hours are realized.`;
     const lines = [
       `<div class="p-line p-customer">${escapeHtml(custInd)}</div>`,
